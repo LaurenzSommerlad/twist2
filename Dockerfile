@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     gnupg2 lsb-release software-properties-common \
     xvfb libgl1-mesa-dev libgl1-mesa-glx libegl1-mesa-dev \
     libgles2-mesa-dev libglfw3-dev libglew-dev libosmesa6-dev \
+    redis-server \
     && rm -rf /var/lib/apt/lists/*
 
 RUN locale-gen en_US.UTF-8
@@ -203,4 +204,4 @@ RUN source $CONDA_DIR/etc/profile.d/conda.sh && conda activate twist2 \
     && pip install redis[hiredis] pyttsx3 onnx onnxruntime-gpu customtkinter
 
 WORKDIR /home/$USERNAME/ws/TWIST2
-CMD ["/bin/bash"]
+CMD redis-server --daemonize yes && /bin/bash
